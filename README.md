@@ -178,8 +178,6 @@ build and installation processes as simple as possible for the end user so that 
 well-understood steps to have the package built and installed cleanly on his system" 
 </cite>
 
-
-
 This is why I have introduced the first support of a new option: **RUNUNDER**.
 Using the value `*CURRENT` will work as PASERIE/INSTALL, i.e. submitting installation in the calling job profile.
 The value `*WOPASE` (now the **default**) will trigger the wrapping of `QTEMP/BUILD` program 
@@ -197,6 +195,11 @@ CRTUSRPRF USRPRF(WOPASE) PASSWORD(*NONE) +
 
 If the WOPASE user profile is not existing (or "the administrator" does not have `*USE` authority over it) the installation will fail.
 
+## WOPASE user profile's impacts on IFS handling
+
+When a `QTEMP/BUILD` CLLE program uses IFS, submitting the installation with `RUNUNDER(*WOPASE)`, **the default**, some refinements 
+in the definition of WOPASE user profile are required. The `HOMEDIR` needs to be set in the profile and created in the IFS.
+Once created we also need to pass its ownership to WOPASE user profile.  
 
 ## Activating authorization token
 
