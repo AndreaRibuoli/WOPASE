@@ -104,6 +104,29 @@ In this environment the standard update will be executed with:
 WOPASE/INSTALL REPO_OWNER(AndreaRibuoli) REPOSITORY(WOPASE)
 ```
 
+## Enabling Auto-Upgrade for WOPASE
+
+For the `WOPASE` library to support self-upgrading, its library objects and resources 
+must be owned by (or explicitly authorized to) the `WOPASE` user profile.
+
+### ⚠️ Important: Do Not Run `PASERIE/INSTALL` via `SBMJOB USER(WOPASE)`
+
+Do **not** submit the installation job under the `WOPASE` profile (`SBMJOB ... USER(WOPASE)`):
+* **Why it fails:** The initial installation phase (`PASERIE/INSTALL`) performs network downloads using PASE-enabled tooling. 
+Those PASE and networking resources belong to your administrative/installing profile—not the restricted `WOPASE` service profile. 
+Running `PASERIE/INSTALL` under `WOPASE` will fail because the profile lacks the PASE environment and 
+network privileges required for the initial fetch.
+
+### Recommended Setup Order
+
+1. **Run `PASERIE/INSTALL` under your administrative profile** (the profile with use PASE and external network access) so the initial download completes cleanly.
+2. **Transfer object ownership to `WOPASE`** once the library is created, so subsequent auto-upgrades running under `WOPASE` can replace objects in place:
+
+```cl
+CHGOBJOWN OBJ(WOPASE/*ALL) OBJTYPE(*ALL) NEWOWN(WOPASE) CUROWNAUT(*REVOKE)
+CHGAUT OBJ('/QSYS.LIB/WOPASE.LIB') USER(WOPASE) DTAAUT(*RWX) OBJAUT(*ALL)
+```
+
 ## Usage
 
 ```
