@@ -548,13 +548,13 @@ RETRY:  CHGVAR VAR(&REQUEST) +
     CHGVAR VAR(&REQUEST) VALUE(&REQUEST *TCAT &SRCFILE  *TCAT '/'))
   CHGVAR VAR(&REQUEST) +                                                                            
     VALUE(&REQUEST *TCAT &SRCMBR *TCAT '.' *CAT &SRCTYPE *TCAT ' HTTP/1.1' *CAT &CRLF_E *CAT +      
-                      'Host:' *BCAT  &HOST_B  *TCAT ':443'               *CAT &CRLF_E *CAT +      
-                      'User-Agent: IBM_i_ILE_CL_WOPASE'                  *CAT &CRLF_E *CAT +      
-                      'Accept: text/html'                                *CAT &CRLF_E *CAT +      
-                      'Accept-Language: it-IT,it'                        *CAT &CRLF_E)            
+                      'Host:' *BCAT  &HOST_B                              *TCAT &CRLF_E *CAT +      
+                      'User-Agent: IBM_i_ILE_CL_WOPASE'                    *CAT &CRLF_E *CAT +      
+                      'Accept: text/html'                                  *CAT &CRLF_E *CAT +      
+                      'Accept-Language: it-IT,it'                          *CAT &CRLF_E)            
   IF COND(&GITTOKEN *NE ' ') THEN( +                                                                
     CHGVAR VAR(&REQUEST) VALUE(&REQUEST *TCAT +                                                     
-                      'Authorization: token ' *CAT &GITTOKEN             *CAT &CRLF_E))           
+                      'Authorization: Bearer ' *CAT &GITTOKEN             *TCAT &CRLF_E))           
   CHGVAR VAR(&REQUEST) VALUE(&REQUEST *TCAT +                                                       
                       'Connection: keep-alive'              *CAT &CRLF_E *CAT &CRLF_E *CAT &NULL) 
                       
