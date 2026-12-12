@@ -1,4 +1,4 @@
-             CMD        PROMPT('WOPASE Installer       V1R0M0')
+             CMD        PROMPT('WOPASE Installer       V1R2M0')
              PARM       KWD(REPO_OWNER) TYPE(*CHAR) LEN(30) MIN(1) +
                           CASE(*MIXED) PROMPT('GitHub repository owner')
              PARM       KWD(REPOSITORY) TYPE(*CHAR) LEN(10) MIN(1) +
