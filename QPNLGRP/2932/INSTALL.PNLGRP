@@ -23,7 +23,7 @@ programma driver di compilazione (:HP2.QCLSRC/BUILD.CLLE:EHP2.).
 .* Parametro: REPO_OWNER                                              *
 .*--------------------------------------------------------------------*
 :HELP NAME='INSTALL/REPO_OWNER'.
-Proprietario repository GitHub (REPO_OWNER) - Guida
+Proprietario repository (REPO_OWNER) - Guida
 :XH3.Proprietario repository GitHub (REPO_OWNER)
 :P.
 Specifica il nome utente o il nome dell'organizzazione GitHub che
@@ -53,7 +53,7 @@ qualora :HP2.main:EHP2. non venga trovato.
 .* Parametro: YOURGITPAT                                              *
 .*--------------------------------------------------------------------*
 :HELP NAME='INSTALL/YOURGITPAT'.
-Token di accesso personale GitHub (YOURGITPAT) - Guida
+Token di accesso GitHub (YOURGITPAT) - Guida
 :XH3.Token di accesso personale GitHub (YOURGITPAT)
 :P.
 Specifica un Personal Access Token (PAT) di GitHub utilizzato per
@@ -129,7 +129,7 @@ esempio, :HP2.V7R1M0:EHP2. oppure :HP2.V7R3M0:EHP2.).
 .* Parametro: RUNUNDER                                                *
 .*--------------------------------------------------------------------*
 :HELP NAME='INSTALL/RUNUNDER'.
-Esegui compilazione con profilo utente (RUNUNDER) - Guida
+Profilo utente esecuzione (RUNUNDER) - Guida
 :XH3.Esegui compilazione con profilo utente (RUNUNDER)
 :P.
 Specifica il profilo utente IBM i con la cui autorizzazione viene
@@ -195,7 +195,7 @@ figlio per la diagnostica.
 .* Parametro: LOGOUTPUT                                               *
 .*--------------------------------------------------------------------*
 :HELP NAME='INSTALL/LOGOUTPUT'.
-Emissioni registrazione lavoro (LOGOUTPUT) - Guida
+Registrazione lavoro (LOGOUTPUT) - Guida
 :XH3.Emissioni registrazione lavoro (LOGOUTPUT)
 :P.
 Specifica come viene gestita l'emissione della registrazione lavoro
