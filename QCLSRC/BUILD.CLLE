@@ -49,6 +49,8 @@
              MONMSG     MSGID(CPF0000)
              DLTF       FILE(&TGTLIB/QDDSPF)
              MONMSG     MSGID(CPF0000)
+             DLTF       FILE(&TGTLIB/QPNLGRP)
+             MONMSG     MSGID(CPF0000)
              DLTPGM     PGM(&TGTLIB/BUILD)
              MONMSG     MSGID(CPF0000)
              ENDDO
@@ -59,9 +61,12 @@
              MONMSG     MSGID(CPF0000)
              CRTSRCPF   FILE(&TGTLIB/QDDSPF) RCDLEN(132)
              MONMSG     MSGID(CPF0000)
+             CRTSRCPF   FILE(&TGTLIB/QPNLGRP) RCDLEN(132)
+             MONMSG     MSGID(CPF0000)
              CPYSRCF    FROMFILE(&SRCLIB/QCMDSRC) TOFILE(&TGTLIB/QCMDSRC) FROMMBR(*ALL)
              CPYSRCF    FROMFILE(&SRCLIB/QCLSRC) TOFILE(&TGTLIB/QCLSRC) FROMMBR(*ALL)
              CPYSRCF    FROMFILE(&SRCLIB/QDDSPF) TOFILE(&TGTLIB/QDDSPF) FROMMBR(*ALL)
+             CPYSRCF    FROMFILE(&SRCLIB/QPNLGRP) TOFILE(&TGTLIB/QPNLGRP) FROMMBR(*ALL)
              CHGVAR     VAR(&SRCLIB) VALUE(&TGTLIB)
              ENDDO
              IF         COND(&DEVOPT *EQ 'L') THEN(DO)
@@ -75,12 +80,24 @@
              CRTBNDCL   PGM(&TGTLIB/GETPAT) SRCFILE(&SRCLIB/QCLSRC) SRCMBR(GETPAT) +
                         TGTRLS(&TGTRLS) OUTPUT(&OUTPUT) ALWRTVSRC(*YES)
              MONMSG     MSGID(CPF0000)
-             CRTCMD     CMD(&TGTLIB/INSTALL) PGM(&TGTLIB/INSTALL)  +
+             CRTPNLGRP  PNLGRP(&TGTLIB/INSTALL) SRCFILE(&SRCLIB/QPNLGRP) +
+                          SRCMBR(INSTALL) TEXT('WOPASE installer help (4/4)')
+             MONMSG     MSGID(CPF0000)
+             IF         COND(&DEVOPT *NE 'V') THEN(DO)
+             DLTSPLF    FILE(INSTALL) SPLNBR(*LAST)
+             MONMSG     MSGID(CPF3303) EXEC(DO)
+             CALL       PGM(QSPRILSP) PARM(&RCVVAR &BYTES 'SPRL0100' &ERRORCODE)
+             MONMSG     MSGID(CPF333A) EXEC(GOTO CMDLBL(NOSPLF))
+             DLTSPLF    FILE(&SPLFNAME) JOB(&JOBNBR/&JOBUSER/&JOBNAME) SPLNBR(&SPLNBR)
+             ENDDO
+             ENDDO
+             CRTCMD     CMD(&TGTLIB/INSTALL) PGM(&TGTLIB/INSTALL) +
                           SRCFILE(&SRCLIB/QCMDSRC) SRCMBR(INSTALL) +
-                          TEXT('WOPASE installer (3/3)') PRDLIB(&TGTLIB) +
+                          HLPPNLGRP(&TGTLIB/INSTALL) HLPID(INSTALL) +
+                          TEXT('WOPASE installer (3/4)') PRDLIB(&TGTLIB) +
                           ALWLMTUSR(*YES)
              IF         COND(&DEVOPT *NE 'V') THEN(DO)
-             DLTSPLF    FILE(INSTALL)
+             DLTSPLF    FILE(INSTALL) SPLNBR(*LAST)
              MONMSG     MSGID(CPF3303) EXEC(DO)
              CALL       PGM(QSPRILSP) PARM(&RCVVAR &BYTES 'SPRL0100' &ERRORCODE)
              MONMSG     MSGID(CPF333A) EXEC(GOTO CMDLBL(NOSPLF))
@@ -110,11 +127,11 @@ NOSPLF:      ADDLIBLE   LIB(QTEMP)
              MONMSG     MSGID(CPF0000)
              CRTPGM     PGM(&TGTLIB/INSTALL_S) +
                           MODULE(&BLDLIB/INSTALL_S &BLDLIB/GSK_DECO) +
-                          TGTRLS(&TGTRLS) TEXT('WOPASE installer (2/3)')
+                          TGTRLS(&TGTRLS) TEXT('WOPASE installer (2/4)')
              MONMSG     MSGID(CPF0000)
              CRTPGM     PGM(&TGTLIB/INSTALL) +
                           MODULE(&BLDLIB/INSTALL) +
-                          TGTRLS(&TGTRLS) TEXT('WOPASE installer (1/3)')
+                          TGTRLS(&TGTRLS) TEXT('WOPASE installer (1/4)')
              MONMSG     MSGID(CPF0000)
              RETURN
 DUMP:        DSPJOB     JOB(*) OUTPUT(*PRINT) OPTION(*ALL)

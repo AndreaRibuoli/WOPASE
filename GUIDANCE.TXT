@@ -6,4 +6,5 @@ QCLSRC    GSK_DECO  CLLE      Module GSK_DECO used by INSTALL_S
 QCLSRC    INSTALL_S CLLE      Program INSTALL_S
 QCLSRC    INSTALL   CLLE      Program INSTALL
 QCMDSRC   INSTALL   CMD       Command INSTALL    
+QPNLGRP   INSTALL   PNLGRP    Help panel group for command INSTALL
 QDDSPF    GUIDE00F  PF        Template     

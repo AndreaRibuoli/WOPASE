@@ -1,0 +1,236 @@
+.*--------------------------------------------------------------------*
+.* UIM Help Panel Group for WOPASE/INSTALL                            *
+.*--------------------------------------------------------------------*
+:PNLGRP.
+
+.*--------------------------------------------------------------------*
+.* General Command Help (F1 on title / F2 Extended Help)              *
+.*--------------------------------------------------------------------*
+:HELP NAME='INSTALL'.
+Install GitHub Package (INSTALL) - Help
+:P.
+The Install GitHub Package (INSTALL) command downloads, compiles, and
+installs an IBM i software package directly from a public or private
+GitHub repository without requiring PASE, QShell, or Git on the IBM i
+partition.
+:P.
+The repository must contain a root :HP2.GUIDANCE.TXT:EHP2. manifest
+describing the source files, members, and build driver
+(:HP2.QCLSRC/BUILD.CLLE:EHP2.).
+:EHELP.
+
+.*--------------------------------------------------------------------*
+.* Parameter: REPO_OWNER                                              *
+.*--------------------------------------------------------------------*
+:HELP NAME='INSTALL/REPO_OWNER'.
+GitHub Repository Owner (REPO_OWNER) - Help
+:XH3.GitHub Repository Owner (REPO_OWNER)
+:P.
+Specifies the GitHub username or organization name that owns the
+target repository (for example, :HP2.AndreaRibuoli:EHP2.).
+:P.
+This value is case-sensitive and must match the GitHub account name
+exactly.
+:EHELP.
+
+.*--------------------------------------------------------------------*
+.* Parameter: REPOSITORY                                              *
+.*--------------------------------------------------------------------*
+:HELP NAME='INSTALL/REPOSITORY'.
+GitHub Repository Name (REPOSITORY) - Help
+:XH3.GitHub Repository Name (REPOSITORY)
+:P.
+Specifies the name of the GitHub repository to install (for example,
+:HP2.WOPASE:EHP2. or :HP2.TMKMAKE:EHP2.).
+:P.
+By default, INSTALL fetches files from the :HP2.main:EHP2. branch and
+automatically falls back to :HP2.master:EHP2. if :HP2.main:EHP2. is
+not found.
+:EHELP.
+
+.*--------------------------------------------------------------------*
+.* Parameter: YOURGITPAT                                              *
+.*--------------------------------------------------------------------*
+:HELP NAME='INSTALL/YOURGITPAT'.
+GitHub Personal Access Token (YOURGITPAT) - Help
+:XH3.GitHub Personal Access Token (YOURGITPAT)
+:P.
+Specifies a GitHub Personal Access Token (PAT) used to authenticate
+HTTPS requests to private repositories or to avoid GitHub API rate
+limits.
+:PARML.
+:PT.:PK DEF.*NONE:EPK.
+:PD.
+No authentication token is sent. Use this value for public
+repositories.
+:PT.:PK.*GETPAT:EPK.
+:PD.
+Retrieves the token automatically by calling the :HP2.GETPAT:EHP2.
+program, which reads the :HP2.GITTOKEN:EHP2. data area in
+:HP2.*LIBL:EHP2..
+:PT.:PV.character-value:EPV.
+:PD.
+Specify a valid 40-character GitHub Personal Access Token string.
+:EPARML.
+:EHELP.
+
+.*--------------------------------------------------------------------*
+.* Parameter: TGTLIB                                                  *
+.*--------------------------------------------------------------------*
+:HELP NAME='INSTALL/TGTLIB'.
+Target Library (TGTLIB) - Help
+:XH3.Target Library (TGTLIB)
+:P.
+Specifies the IBM i library into which the package objects (and
+optional source files) are installed. If the library does not exist,
+the package build driver attempts to create it dynamically.
+:PARML.
+:PT.:PK DEF.*REPOSITORY:EPK.
+:PD.
+Uses the default library name defined by the repository's
+:HP2.BUILD.CLLE:EHP2. program (typically matching the repository name,
+up to 10 characters).
+:PT.:PV.name:EPV.
+:PD.
+Specify the name of an existing or new target library (maximum 10
+characters).
+:EPARML.
+:EHELP.
+
+.*--------------------------------------------------------------------*
+.* Parameter: TGTRLS                                                  *
+.*--------------------------------------------------------------------*
+:HELP NAME='INSTALL/TGTRLS'.
+Target Release (TGTRLS) - Help
+:XH3.Target Release (TGTRLS)
+:P.
+Specifies the IBM i operating system release level for which the
+compiled programs and modules are created.
+:PARML.
+:PT.:PK DEF.*CURRENT:EPK.
+:PD.
+Objects are compiled for the release of the operating system currently
+running on the partition.
+:PT.:PK.*PRV:EPK.
+:PD.
+Objects are compiled for the previous release of the operating system.
+:PT.:PV.release-level:EPV.
+:PD.
+Specify an explicit target release in :HP2.VxRxMx:EHP2. format (for
+example, :HP2.V7R1M0:EHP2. or :HP2.V7R3M0:EHP2.).
+:EPARML.
+:EHELP.
+
+.*--------------------------------------------------------------------*
+.* Parameter: RUNUNDER                                                *
+.*--------------------------------------------------------------------*
+:HELP NAME='INSTALL/RUNUNDER'.
+Run Build Under User Profile (RUNUNDER) - Help
+:XH3.Run Build Under User Profile (RUNUNDER)
+:P.
+Specifies the IBM i user profile under whose authority the package's
+:HP2.BUILD:EHP2. program runs during object creation.
+:PARML.
+:PT.:PK DEF.*CURRENT:EPK.
+:PD.
+The build runs under the current job's user profile.
+:PT.:PK.*WOPASE:EPK.
+:PD.
+Swaps execution authority to the :HP2.WOPASE:EHP2. user profile during
+the build phase and restores the original profile afterward.
+:PT.:PV.user-profile-name:EPV.
+:PD.
+Specify an explicit IBM i user profile name (requires profile swap
+authority).
+:EPARML.
+:EHELP.
+
+.*--------------------------------------------------------------------*
+.* Parameter: DEVOPT                                                  *
+.*--------------------------------------------------------------------*
+:HELP NAME='INSTALL/DEVOPT'.
+Development Option (DEVOPT) - Help
+:XH3.Development Option (DEVOPT)
+:P.
+Controls whether source physical files are retained in the target
+library and how compiler listings are generated.
+:PARML.
+:PT.:PK DEF.N:EPK.
+:PD.
+Runtime installation only. Objects are compiled from :HP2.QTEMP:EHP2.
+into the target library, and source files are deleted from the target
+library.
+:PT.:PK.Y:EPK.
+:PD.
+Developer installation. Creates source physical files in the target
+library, copies all downloaded source members into them, and compiles
+the :HP2.BUILD:EHP2. program into the target library for future
+local rebuilds.
+:PT.:PK.L:EPK.
+:PD.
+Local rebuild mode. Compiles objects directly from existing source
+physical files already present in the target library without copying
+from :HP2.QTEMP:EHP2..
+:PT.:PK.V:EPK.
+:PD.
+Verbose runtime installation. Same as :HP2.N:EHP2., except compiler
+spool listings (:HP2.OUTPUT(*PRINT):EHP2.) are generated and retained.
+:PT.:PK.B:EPK.
+:PD.
+Batch debug mode. Generates full job logs (:HP2.*SECLVL:EHP2.) and
+retains the worker child job log for troubleshooting.
+:EPARML.
+:EHELP.
+
+.*--------------------------------------------------------------------*
+.* Parameter: LOGOUTPUT                                               *
+.*--------------------------------------------------------------------*
+:HELP NAME='INSTALL/LOGOUTPUT'.
+Job Log Output (LOGOUTPUT) - Help
+:XH3.Job Log Output (LOGOUTPUT)
+:P.
+Specifies how job log output is handled for the spawned worker job
+during installation.
+:PARML.
+:PT.:PK DEF.*PND:EPK.
+:PD.
+Job log remains pending until removed or printed. On normal completion
+(without verbose/debug flags), WOPASE automatically removes the child
+job log.
+:PT.:PK.*SAME:EPK.
+:PD.
+Retains the current job's LOGOUTPUT setting.
+:PT.:PK.*SYSVAL:EPK.
+:PD.
+Uses the :HP2.QLOGOUTPUT:EHP2. system value.
+:PT.:PK.*JOBLOGSVR:EPK.
+:PD.
+Writes the job log using a job log server.
+:PT.:PK.*JOBEND:EPK.
+:PD.
+Produces the job log when the job ends.
+:EPARML.
+:EHELP.
+
+.*--------------------------------------------------------------------*
+.* Parameter: VERBOSE                                                 *
+.*--------------------------------------------------------------------*
+:HELP NAME='INSTALL/VERBOSE'.
+Verbose Output (VERBOSE) - Help
+:XH3.Verbose Output (VERBOSE)
+:P.
+Controls whether detailed progress messages (such as
+:HP2.GUIDANCE.TXT:EHP2. parsing details, OS release, and language
+feature codes) are printed to :HP2.QPRINT:EHP2..
+:PARML.
+:PT.:PK DEF.N:EPK.
+:PD.
+Suppresses verbose trace output.
+:PT.:PK.L:EPK.
+:PD.
+Logs detailed installation trace messages to :HP2.QPRINT:EHP2. and
+retains the worker job log.
+:EPARML.
+:EHELP.
+
+:EPNLGRP.

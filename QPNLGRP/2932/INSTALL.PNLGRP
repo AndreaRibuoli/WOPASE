@@ -1,0 +1,246 @@
+.*--------------------------------------------------------------------*
+.* Gruppo pannelli guida UIM per WOPASE/INSTALL (Italiano - 2932)      *
+.*--------------------------------------------------------------------*
+:PNLGRP.
+
+.*--------------------------------------------------------------------*
+.* Guida generale del comando (F1 sul titolo / F2 Guida estesa)        *
+.*--------------------------------------------------------------------*
+:HELP NAME='INSTALL'.
+Installazione pacchetto GitHub (INSTALL) - Guida
+:P.
+Il comando Installazione pacchetto GitHub (INSTALL) scarica, compila e
+installa un pacchetto software IBM i direttamente da un repository
+GitHub pubblico o privato senza richiedere PASE, QShell o Git sulla
+partizione IBM i.
+:P.
+Il repository deve contenere nella radice il file manifesto
+:HP2.GUIDANCE.TXT:EHP2. che descrive i file origine, i membri e il
+programma driver di compilazione (:HP2.QCLSRC/BUILD.CLLE:EHP2.).
+:EHELP.
+
+.*--------------------------------------------------------------------*
+.* Parametro: REPO_OWNER                                              *
+.*--------------------------------------------------------------------*
+:HELP NAME='INSTALL/REPO_OWNER'.
+Proprietario repository GitHub (REPO_OWNER) - Guida
+:XH3.Proprietario repository GitHub (REPO_OWNER)
+:P.
+Specifica il nome utente o il nome dell'organizzazione GitHub che
+possiede il repository di destinazione (ad esempio,
+:HP2.AndreaRibuoli:EHP2.).
+:P.
+Questo valore distingue tra maiuscole e minuscole (case-sensitive) e
+deve corrispondere esattamente all'account GitHub.
+:EHELP.
+
+.*--------------------------------------------------------------------*
+.* Parametro: REPOSITORY                                              *
+.*--------------------------------------------------------------------*
+:HELP NAME='INSTALL/REPOSITORY'.
+Nome repository GitHub (REPOSITORY) - Guida
+:XH3.Nome repository GitHub (REPOSITORY)
+:P.
+Specifica il nome del repository GitHub da installare (ad esempio,
+:HP2.WOPASE:EHP2. oppure :HP2.TMKMAKE:EHP2.).
+:P.
+Per impostazione predefinita, INSTALL preleva i file dal ramo
+:HP2.main:EHP2. e passa automaticamente al ramo :HP2.master:EHP2.
+qualora :HP2.main:EHP2. non venga trovato.
+:EHELP.
+
+.*--------------------------------------------------------------------*
+.* Parametro: YOURGITPAT                                              *
+.*--------------------------------------------------------------------*
+:HELP NAME='INSTALL/YOURGITPAT'.
+Token di accesso personale GitHub (YOURGITPAT) - Guida
+:XH3.Token di accesso personale GitHub (YOURGITPAT)
+:P.
+Specifica un Personal Access Token (PAT) di GitHub utilizzato per
+autenticare le richieste HTTPS verso repository privati oppure per
+evitare i limiti di frequenza delle API GitHub.
+:PARML.
+:PT.:PK DEF.*NONE:EPK.
+:PD.
+Non viene inviato alcun token di autenticazione. Utilizzare questo
+valore per i repository pubblici.
+:PT.:PK.*GETPAT:EPK.
+:PD.
+Recupera automaticamente il token richiamando il programma
+:HP2.GETPAT:EHP2., che legge l'area dati :HP2.GITTOKEN:EHP2. presente
+in :HP2.*LIBL:EHP2..
+:PT.:PV.valore-carattere:EPV.
+:PD.
+Specificare una stringa valida di 40 caratteri corrispondente al
+Personal Access Token di GitHub.
+:EPARML.
+:EHELP.
+
+.*--------------------------------------------------------------------*
+.* Parametro: TGTLIB                                                  *
+.*--------------------------------------------------------------------*
+:HELP NAME='INSTALL/TGTLIB'.
+Libreria di destinazione (TGTLIB) - Guida
+:XH3.Libreria di destinazione (TGTLIB)
+:P.
+Specifica la libreria IBM i in cui vengono installati gli oggetti del
+pacchetto (ed eventualmente i file fisici origine). Se la libreria non
+esiste, il programma di compilazione del pacchetto tenta di crearla
+dinamicamente.
+:PARML.
+:PT.:PK DEF.*REPOSITORY:EPK.
+:PD.
+Utilizza il nome libreria predefinito definito dal programma
+:HP2.BUILD.CLLE:EHP2. del repository (solitamente coincidente con il
+nome del repository, fino a un massimo di 10 caratteri).
+:PT.:PV.nome:EPV.
+:PD.
+Specificare il nome di una libreria di destinazione esistente o da
+creare (massimo 10 caratteri).
+:EPARML.
+:EHELP.
+
+.*--------------------------------------------------------------------*
+.* Parametro: TGTRLS                                                  *
+.*--------------------------------------------------------------------*
+:HELP NAME='INSTALL/TGTRLS'.
+Release di destinazione (TGTRLS) - Guida
+:XH3.Release di destinazione (TGTRLS)
+:P.
+Specifica il livello di release del sistema operativo IBM i per il
+quale vengono creati i programmi e i moduli compilati.
+:PARML.
+:PT.:PK DEF.*CURRENT:EPK.
+:PD.
+Gli oggetti vengono compilati per la release del sistema operativo
+attualmente in esecuzione sulla partizione.
+:PT.:PK.*PRV:EPK.
+:PD.
+Gli oggetti vengono compilati per la release precedente del sistema
+operativo.
+:PT.:PV.livello-release:EPV.
+:PD.
+Specificare una release esplicita nel formato :HP2.VxRxMx:EHP2. (ad
+esempio, :HP2.V7R1M0:EHP2. oppure :HP2.V7R3M0:EHP2.).
+:EPARML.
+:EHELP.
+
+.*--------------------------------------------------------------------*
+.* Parametro: RUNUNDER                                                *
+.*--------------------------------------------------------------------*
+:HELP NAME='INSTALL/RUNUNDER'.
+Esegui compilazione con profilo utente (RUNUNDER) - Guida
+:XH3.Esegui compilazione con profilo utente (RUNUNDER)
+:P.
+Specifica il profilo utente IBM i con la cui autorizzazione viene
+eseguito il programma :HP2.BUILD:EHP2. del pacchetto durante la
+creazione degli oggetti.
+:PARML.
+:PT.:PK DEF.*CURRENT:EPK.
+:PD.
+La compilazione viene eseguita con il profilo utente corrente del
+lavoro.
+:PT.:PK.*WOPASE:EPK.
+:PD.
+Commuta l'autorizzazione di esecuzione sul profilo utente
+:HP2.WOPASE:EHP2. durante la fase di compilazione e ripristina il
+profilo originale al termine.
+:PT.:PV.nome-profilo-utente:EPV.
+:PD.
+Specificare un profilo utente IBM i esplicito (richiede
+l'autorizzazione allo scambio profilo).
+:EPARML.
+:EHELP.
+
+.*--------------------------------------------------------------------*
+.* Parametro: DEVOPT                                                  *
+.*--------------------------------------------------------------------*
+:HELP NAME='INSTALL/DEVOPT'.
+Opzione di sviluppo (DEVOPT) - Guida
+:XH3.Opzione di sviluppo (DEVOPT)
+:P.
+Controlla se i file fisici origine vengono conservati nella libreria
+di destinazione e come vengono gestiti i tabulati di compilazione.
+:PARML.
+:PT.:PK DEF.N:EPK.
+:PD.
+Solo installazione runtime. Gli oggetti vengono compilati da
+:HP2.QTEMP:EHP2. nella libreria di destinazione e i file origine
+vengono eliminati dalla libreria di destinazione.
+:PT.:PK.Y:EPK.
+:PD.
+Installazione per sviluppo. Crea i file fisici origine nella libreria
+di destinazione, vi copia tutti i membri scaricati e compila il
+programma :HP2.BUILD:EHP2. nella libreria di destinazione per
+successive ricompilazioni locali.
+:PT.:PK.L:EPK.
+:PD.
+Modalità di ricompilazione locale. Compila gli oggetti direttamente dai
+file fisici origine già presenti nella libreria di destinazione senza
+copiare da :HP2.QTEMP:EHP2..
+:PT.:PK.V:EPK.
+:PD.
+Installazione runtime dettagliata (verbose). Come :HP2.N:EHP2., ma
+genera e conserva gli file di spool dei tabulati di compilazione
+(:HP2.OUTPUT(*PRINT):EHP2.).
+:PT.:PK.B:EPK.
+:PD.
+Modalità di debug batch. Genera la registrazione completa dei messaggi
+(:HP2.*SECLVL:EHP2.) e conserva la registrazione lavoro del processo
+figlio per la diagnostica.
+:EPARML.
+:EHELP.
+
+.*--------------------------------------------------------------------*
+.* Parametro: LOGOUTPUT                                               *
+.*--------------------------------------------------------------------*
+:HELP NAME='INSTALL/LOGOUTPUT'.
+Emissioni registrazione lavoro (LOGOUTPUT) - Guida
+:XH3.Emissioni registrazione lavoro (LOGOUTPUT)
+:P.
+Specifica come viene gestita l'emissione della registrazione lavoro
+(job log) per il lavoro figlio avviato durante l'installazione.
+:PARML.
+:PT.:PK DEF.*PND:EPK.
+:PD.
+La registrazione lavoro rimane in sospeso finché non viene rimossa o
+stampata. Al termine regolare (senza opzioni verbose/debug), WOPASE
+rimuove automaticamente la registrazione del lavoro figlio.
+:PT.:PK.*SAME:EPK.
+:PD.
+Mantiene l'impostazione LOGOUTPUT del lavoro corrente.
+:PT.:PK.*SYSVAL:EPK.
+:PD.
+Utilizza il valore di sistema :HP2.QLOGOUTPUT:EHP2..
+:PT.:PK.*JOBLOGSVR:EPK.
+:PD.
+Scrive la registrazione lavoro tramite un server di registrazione
+lavori.
+:PT.:PK.*JOBEND:EPK.
+:PD.
+Produce la registrazione lavoro alla chiusura del lavoro.
+:EPARML.
+:EHELP.
+
+.*--------------------------------------------------------------------*
+.* Parametro: VERBOSE                                                 *
+.*--------------------------------------------------------------------*
+:HELP NAME='INSTALL/VERBOSE'.
+Output dettagliato (VERBOSE) - Guida
+:XH3.Output dettagliato (VERBOSE)
+:P.
+Controlla se i messaggi dettagliati di avanzamento (quali l'analisi di
+:HP2.GUIDANCE.TXT:EHP2., la release del sistema operativo e i codici
+funzione lingua) vengono stampati su :HP2.QPRINT:EHP2..
+:PARML.
+:PT.:PK DEF.N:EPK.
+:PD.
+Disattiva la traccia dettagliata dell'output.
+:PT.:PK.L:EPK.
+:PD.
+Registra i messaggi dettagliati di installazione su :HP2.QPRINT:EHP2.
+e conserva la registrazione lavoro del processo figlio.
+:EPARML.
+:EHELP.
+
+:EPNLGRP.
