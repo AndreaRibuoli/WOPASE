@@ -415,13 +415,13 @@ DOWHILE COND(&LOOP)
                   CHGVAR VAR(&USELANGDIR) VALUE(&LANG_DIR))
  IF  COND((&OS_DIR *NE '       ') *AND (&SRCFILE *EQ 'QCLSRC   ')) THEN( +
                   CHGVAR VAR(&USEOSDIR) VALUE(&OS_DIR))
- IF   COND(&USELANGDIR *NE '     ') THEN(CHGVAR VAR(&USELANGDIR) VALUE('     '))
- IF   COND(&USEOSDIR *NE '       ') THEN(CHGVAR VAR(&USEOSDIR) VALUE('       '))
-                          
  CHGVAR VAR(&TOMBR) VALUE('/QSYS.LIB/QTEMP.LIB/' *CAT &SRCFILE +
                           *TCAT '.FILE/' *CAT &SRCMBR *TCAT '.MBR' *CAT &NULL)
-
+                          
  CALLSUBR SUBR(RICHIESTA)
+ 
+ IF   COND(&USELANGDIR *NE '     ') THEN(CHGVAR VAR(&USELANGDIR) VALUE('     '))
+ IF   COND(&USEOSDIR *NE '       ') THEN(CHGVAR VAR(&USEOSDIR) VALUE('       '))
  
  IF COND(&ERRMSG *NE *BLANK) THEN(DO)
    CHGVAR VAR(&MSGDTA) +
