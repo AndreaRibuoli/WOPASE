@@ -575,10 +575,22 @@ RETRY:  CHGVAR VAR(&REQUEST) +
                            (&SIZE *BYVAL) (&BYTES_SENT *BYREF)) RTNVAL(&EC_M)
   CHGVAR VAR(&POS)  VALUE(%SCAN(&EYECATCHE2 &BUFFER))
   IF COND(&POS *EQ 1) THEN(DO)  /* 404: Not Found */
-    IF COND(%TRIM(&SUBPATH) *EQ '/main/') THEN(DO)  
+    IF COND(%TRIM(&USELANGDIR) *NE ' ') THEN(DO)
+      CHGVAR VAR(&USELANGDIR) VALUE('     ')
+      GOTO CMDLBL(RETRY)
+    ENDDO
+    IF COND(%TRIM(&USEOSDIR) *NE ' ') THEN(DO)
+      CHGVAR VAR(&USEOSDIR) VALUE('       ')
+      GOTO CMDLBL(RETRY)
+    ENDDO
+    IF COND((%TRIM(&SRCFILE) *EQ ' ') *AND (%TRIM(&SUBPATH) *EQ '/main/')) THEN(DO)
       CHGVAR VAR(&SUBPATH) VALUE('/refs/heads/master/')
       GOTO CMDLBL(RETRY)
     ENDDO
+/*    IF COND(%TRIM(&SUBPATH) *EQ '/main/') THEN(DO)      */ 
+/*      CHGVAR VAR(&SUBPATH) VALUE('/refs/heads/master/') */
+/*      GOTO CMDLBL(RETRY)                                */
+/*    ENDDO                                               */
     ELSE CMD(DO)
       CHGVAR VAR(&ERRMSG) VALUE('404: Not Found' *BCAT &SRCMBR *TCAT '.' *CAT &SRCTYPE)
       GOTO CMDLBL(QUIT2)
