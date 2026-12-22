@@ -1,0 +1,193 @@
+.***********************************************************************
+.* Command Help Panel Group: INSTALLOC (English - 2924)
+.* Project: WOPASE Local Installer V1R2M0
+.***********************************************************************
+:PNLGRP.
+
+:HELP NAME='INSTALLOC'.
+WOPASE Local Installer (INSTALLOC) - Help
+:P.
+The WOPASE Local Installer (INSTALLOC) command builds and installs a
+WOPASE project directly from a local Integrated File System (IFS)
+directory.
+:P.
+The command validates the project directory structure, reads the
+GUIDANCE.TXT manifest, loads the required source members into QTEMP,
+and executes the project BUILD program under the specified user
+profile and target release.
+:P.
+:HP2.Restrictions::EHP2.
+:UL.
+:LI.The user running this command must have read (*R) authority to the
+specified IFS project directory and its subdirectories.
+:LI.To use RUNUNDER(*WOPASE) or another user profile, the caller must
+have *USE authority to that user profile, or the command processing
+program must adopt the required authority.
+:EUL.
+:EHELP.
+
+.***********************************************************************
+.* Parameter: LOCAL_PATH
+.***********************************************************************
+:HELP NAME='INSTALLOC/LOCAL_PATH'.
+Project directory (LOCAL_PATH) - Help
+:P.
+Specifies the Integrated File System (IFS) path of the local project
+directory containing the GUIDANCE.TXT file and the QCLSRC/BUILD.CLLE
+source member.
+:P.
+You can specify a relative path (such as '.' for the current working
+directory) or a full path (such as '/home/user/myproject').
+:P.
+This is a required parameter.
+:EHELP.
+
+.***********************************************************************
+.* Parameter: TGTLIB
+.***********************************************************************
+:HELP NAME='INSTALLOC/TGTLIB'.
+Target library (TGTLIB) - Help
+:P.
+Specifies the target library where the compiled project objects will
+be installed.
+:P.
+:PARML.
+:PT.:PK DEF.*LOCAL_PATH:EPK.
+:PD.
+Uses the leaf directory name of the path specified in the LOCAL_PATH
+parameter (converted to uppercase) as the target library name.
+:PT.:PV.library-name:EPV.
+:PD.
+Specify the name of the target library to receive the built objects.
+:EPARML.
+:EHELP.
+
+.***********************************************************************
+.* Parameter: TGTRLS
+.***********************************************************************
+:HELP NAME='INSTALLOC/TGTRLS'.
+Target release (TGTRLS) - Help
+:P.
+Specifies the operating system release level for which the project
+objects are to be created.
+:P.
+:PARML.
+:PT.:PK DEF.*CURRENT:EPK.
+:PD.
+The objects are compiled for the operating system release currently
+running on the system.
+:PT.:PK.*PRV:EPK.
+:PD.
+The objects are compiled for the previous release of the operating
+system.
+:PT.:PV.release-level:EPV.
+:PD.
+Specify the release level in the format VxRxMx (for example, V7R1M0).
+:EPARML.
+:EHELP.
+
+.***********************************************************************
+.* Parameter: RUNUNDER
+.***********************************************************************
+:HELP NAME='INSTALLOC/RUNUNDER'.
+Build User Profile (RUNUNDER) - Help
+:P.
+Specifies the user profile under which the project BUILD program
+executes. Switching profiles ensures that created objects are owned
+by the appropriate application profile.
+:P.
+:PARML.
+:PT.:PK DEF.*WOPASE:EPK.
+:PD.
+The build process swaps to the WOPASE user profile during compilation
+and object creation, then restores the original job profile upon
+completion.
+:PT.:PK.*CURRENT:EPK.
+:PD.
+The build process runs under the current user profile without
+swapping profiles.
+:PT.:PV.user-profile-name:EPV.
+:PD.
+Specify the name of a specific user profile to run the build under.
+:EPARML.
+:EHELP.
+
+.***********************************************************************
+.* Parameter: DEVOPT
+.***********************************************************************
+:HELP NAME='INSTALLOC/DEVOPT'.
+Development option (DEVOPT) - Help
+:P.
+Specifies whether development or debugging options are enabled during
+the build process.
+:P.
+:PARML.
+:PT.:PK DEF.N:EPK.
+:PD.
+Standard build mode. Normal logging and cleanup are performed.
+:PT.:PK.B:EPK.
+:PD.
+Build debug mode. Enables full second-level job logging (*SECLVL),
+CL command logging, compiler spool listings (*PRINT), and retains the
+spawned child job log after completion.
+:PT.:PV.option-value:EPV.
+:PD.
+Specify a custom single-character option flag passed directly to the
+project BUILD program.
+:EPARML.
+:EHELP.
+
+.***********************************************************************
+.* Parameter: LOGOUTPUT
+.***********************************************************************
+:HELP NAME='INSTALLOC/LOGOUTPUT'.
+Job log output (LOGOUTPUT) - Help
+:P.
+Specifies how the job log is produced for the spawned build job when
+the job finishes.
+:P.
+:PARML.
+:PT.:PK DEF.*PND:EPK.
+:PD.
+The job log remains pending until removed or written. Unless verbose
+or debug mode is active, the spawned build job log is automatically
+cleaned up upon successful completion.
+:PT.:PK.*SAME:EPK.
+:PD.
+The job log output setting does not change from the current job
+attribute.
+:PT.:PK.*SYSVAL:EPK.
+:PD.
+The value is determined by the QLOGOUTPUT system value.
+:PT.:PK.*JOBLOGSVR:EPK.
+:PD.
+The job log is written to a spooled file by a job log server.
+:PT.:PK.*JOBEND:EPK.
+:PD.
+The job log is written to a spooled file by the job itself when it
+ends.
+:EPARML.
+:EHELP.
+
+.***********************************************************************
+.* Parameter: VERBOSE
+.***********************************************************************
+:HELP NAME='INSTALLOC/VERBOSE'.
+Verbose (VERBOSE) - Help
+:P.
+Specifies whether detailed diagnostic output is generated during the
+installation process.
+:P.
+:PARML.
+:PT.:PK DEF.N:EPK.
+:PD.
+Suppresses detailed diagnostic output.
+:PT.:PK.L:EPK.
+:PD.
+Logs detailed GUIDANCE.TXT parsing information, environment details,
+and profile swap diagnostics to QPRINT, and preserves the spawned
+child job log.
+:EPARML.
+:EHELP.
+
+:EPNLGRP.

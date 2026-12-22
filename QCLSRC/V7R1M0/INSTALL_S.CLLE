@@ -175,11 +175,11 @@ ENDDO
 CHGVAR     VAR(&IMODE) VALUE(&IMODE *TCAT &NL)
 RTVDTAARA  DTAARA(QGPL/QSS1MRI (26 4)) RTNVAR(&LANG_FC)
 MONMSG     MSGID(CPF0000)
-RTVDTAARA  DTAARA(PASE_TEST (26 4)) RTNVAR(&LANG_FC)
+RTVDTAARA  DTAARA(WOPASETEST (26 4)) RTNVAR(&LANG_FC)
 MONMSG     MSGID(CPF0000)
 RTVDTAARA  DTAARA(QGPL/QSS1MRI (1 6)) RTNVAR(&CUR_OSV)
 MONMSG     MSGID(CPF0000)
-RTVDTAARA  DTAARA(PASE_TEST (1 6)) RTNVAR(&CUR_OSV)
+RTVDTAARA  DTAARA(WOPASETEST (1 6)) RTNVAR(&CUR_OSV)
 MONMSG     MSGID(CPF0000)
 CHGVAR     VAR(&CUR_OSV_3) VALUE(%SST(&CUR_OSV 2 1) *CAT +
                                  %SST(&CUR_OSV 4 1) *CAT +
@@ -437,25 +437,6 @@ DOWHILE COND(&LOOP)
  IF COND(&SRCTYPE *NE *BLANK) THEN(DO)
   CHGPFM FILE(QTEMP/&SRCFILE) MBR(&SRCMBR) SRCTYPE(&SRCTYPE)
   MONMSG MSGID(CPF0000 CPD0133)
-  IF COND((&SRCFILE *EQ 'QCLSRC') *AND (&SRCTYPE *EQ 'CLLE')) THEN(DO)                             
-   CHGVAR VAR(&QTMPMBR) VALUE('QTEMP/QCLSRC(' *CAT &SRCMBR *TCAT ')' *CAT &NL)                             
-   CALLPRC PRC('_Ropen')   PARM(&QTMPMBR &IMODE) RTNVAL(&FP)                                                 
-   CALLPRC PRC('_Rreadn')  PARM((&FP *BYVAL) &RAW_ROW (&F10_BUFLEN *BYVAL) (&OPTS *BYVAL)) RTNVAL(&RIOFB_P)  
-   DOWHILE COND(&R04_NUMBYT *GT 0)                                                                           
-     CHGVAR VAR(&SRCDTA) VALUE(%TRIML(&SRCDTA))                                                               
-     IF (%SST(&SRCDTA 1 17) *EQ 'INCLUDE SRCSTMF(''') THEN(DO)                                                
-       CHGVAR VAR(&IPOS) VALUE(%SCAN(&DOT &SRCDTA 18))                                                         
-       IF COND(&IPOS *GT 0) THEN(DO)                                                                           
-         CHGVAR VAR(&IPOS) VALUE(&IPOS - 18)                                                                    
-         CHGVAR VAR(&SRCDTA) VALUE('INCLUDE SRCMBR(' *CAT %SST(&SRCDTA 18 &IPOS) *CAT ')')                      
-         CALLPRC PRC('_Rupdate') PARM((&FP *BYVAL) &RAW_ROW (&F10_BUFLEN *BYVAL)) RTNVAL(&RIOFB_P)              
-       ENDDO                                                                                                   
-     ENDDO                                                                                                    
-     CALLPRC PRC('_Rreadn') PARM((&FP *BYVAL) &RAW_ROW (&F10_BUFLEN *BYVAL) (&OPTS *BYVAL)) RTNVAL(&RIOFB_P)
-   ENDDO                                                                                                     
-   CALLPRC PRC('_Rfeod') PARM((&FP *BYVAL)) RTNVAL(&IRC)
-   CALLPRC PRC('_Rclose') PARM((&FP *BYVAL)) RTNVAL(&IRC)
-  ENDDO                                                                                                      
  ENDDO   
  IF COND(&SRCDESC *NE *BLANK) THEN(CHGPFM FILE(QTEMP/&SRCFILE) MBR(&SRCMBR) TEXT(&SRCDESC))
 ENDDO

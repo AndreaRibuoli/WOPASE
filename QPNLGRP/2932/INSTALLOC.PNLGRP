@@ -1,0 +1,202 @@
+.***********************************************************************
+.* Gruppo Pannelli Guida Comando: INSTALLOC (Italiano - 2932)
+.* Progetto: WOPASE Local Installer V1R2M0
+.***********************************************************************
+:PNLGRP.
+
+:HELP NAME='INSTALLOC'.
+WOPASE Local Installer (INSTALLOC) - Guida
+:P.
+Il comando WOPASE Local Installer (INSTALLOC) compila e installa un
+progetto WOPASE direttamente da una directory locale dell'Integrated
+File System (IFS).
+:P.
+Il comando verifica la struttura della directory di progetto, legge il
+file manifesto GUIDANCE.TXT, carica i membri sorgente richiesti in
+QTEMP ed esegue il programma BUILD del progetto con il profilo utente
+e il release di destinazione specificati.
+:P.
+:HP2.Limitazioni::EHP2.
+:UL.
+:LI.L'utente che esegue il comando deve disporre dell'autorizzazione
+di lettura (*R) sulla directory IFS del progetto e sulle relative
+sottodirectory.
+:LI.Per utilizzare RUNUNDER(*WOPASE) o un altro profilo utente,
+l'utente deve possedere l'autorizzazione *USE su tale profilo, oppure
+il programma di elaborazione comandi deve adottare l'autorizzazione
+necessaria.
+:EUL.
+:EHELP.
+
+.***********************************************************************
+.* Parametro: LOCAL_PATH
+.***********************************************************************
+:HELP NAME='INSTALLOC/LOCAL_PATH'.
+Project directory (LOCAL_PATH) - Guida
+:P.
+Specifica il percorso nell'Integrated File System (IFS) della
+directory locale del progetto contenente il file GUIDANCE.TXT e il
+membro sorgente QCLSRC/BUILD.CLLE.
+:P.
+È possibile specificare un percorso relativo (come '.' per la
+directory corrente) oppure un percorso completo (come
+'/home/utente/mioprogetto').
+:P.
+Questo parametro è obbligatorio.
+:EHELP.
+
+.***********************************************************************
+.* Parametro: TGTLIB
+.***********************************************************************
+:HELP NAME='INSTALLOC/TGTLIB'.
+Target library (TGTLIB) - Guida
+:P.
+Specifica la libreria di destinazione in cui verranno installati gli
+oggetti compilati del progetto.
+:P.
+:PARML.
+:PT.:PK DEF.*LOCAL_PATH:EPK.
+:PD.
+Utilizza il nome dell'ultima directory del percorso specificato nel
+parametro LOCAL_PATH (convertito in maiuscolo) come nome della
+libreria di destinazione.
+:PT.:PV.nome-libreria:EPV.
+:PD.
+Specificare il nome della libreria di destinazione in cui creare gli
+oggetti del progetto.
+:EPARML.
+:EHELP.
+
+.***********************************************************************
+.* Parametro: TGTRLS
+.***********************************************************************
+:HELP NAME='INSTALLOC/TGTRLS'.
+Target release (TGTRLS) - Guida
+:P.
+Specifica il livello di release del sistema operativo per il quale
+devono essere creati gli oggetti del progetto.
+:P.
+:PARML.
+:PT.:PK DEF.*CURRENT:EPK.
+:PD.
+Gli oggetti vengono compilati per il release del sistema operativo
+attualmente in esecuzione.
+:PT.:PK.*PRV:EPK.
+:PD.
+Gli oggetti vengono compilati per il release precedente del sistema
+operativo.
+:PT.:PV.livello-release:EPV.
+:PD.
+Specificare il livello di release nel formato VxRxMx (ad esempio,
+V7R1M0).
+:EPARML.
+:EHELP.
+
+.***********************************************************************
+.* Parametro: RUNUNDER
+.***********************************************************************
+:HELP NAME='INSTALLOC/RUNUNDER'.
+Build User Profile (RUNUNDER) - Guida
+:P.
+Specifica il profilo utente con cui viene eseguito il programma BUILD
+del progetto. Il cambio di profilo garantisce che gli oggetti creati
+siano di proprietà del profilo applicativo corretto.
+:P.
+:PARML.
+:PT.:PK DEF.*WOPASE:EPK.
+:PD.
+Il processo di compilazione passa al profilo utente WOPASE durante la
+creazione degli oggetti e ripristina il profilo originale al termine.
+:PT.:PK.*CURRENT:EPK.
+:PD.
+Il processo di compilazione viene eseguito con il profilo utente
+corrente senza effettuare alcun cambio di profilo.
+:PT.:PV.nome-profilo-utente:EPV.
+:PD.
+Specificare il nome di un profilo utente specifico con cui eseguire
+la compilazione.
+:EPARML.
+:EHELP.
+
+.***********************************************************************
+.* Parametro: DEVOPT
+.***********************************************************************
+:HELP NAME='INSTALLOC/DEVOPT'.
+Development option (DEVOPT) - Guida
+:P.
+Specifica se abilitare le opzioni di sviluppo o debug durante il
+processo di compilazione.
+:P.
+:PARML.
+:PT.:PK DEF.N:EPK.
+:PD.
+Modalità di compilazione standard con registrazione e pulizia
+ordinarie.
+:PT.:PK.B:EPK.
+:PD.
+Modalità di debug della compilazione. Abilita la registrazione
+completa di secondo livello (*SECLVL), la registrazione dei comandi CL,
+gli elenchi di compilazione su spool (*PRINT) e conserva la
+registrazione lavoro del processo figlio al termine.
+:PT.:PV.valore-opzione:EPV.
+:PD.
+Specificare un flag personalizzato di un singolo carattere passato
+direttamente al programma BUILD del progetto.
+:EPARML.
+:EHELP.
+
+.***********************************************************************
+.* Parametro: LOGOUTPUT
+.***********************************************************************
+:HELP NAME='INSTALLOC/LOGOUTPUT'.
+Job log output (LOGOUTPUT) - Guida
+:P.
+Specifica la modalità di gestione della registrazione lavoro (job log)
+per il lavoro secondario di compilazione al termine dell'esecuzione.
+:P.
+:PARML.
+:PT.:PK DEF.*PND:EPK.
+:PD.
+La registrazione lavoro rimane in sospeso. A meno che non sia attiva
+la modalità verbose o di debug, la registrazione lavoro del processo
+secondario viene eliminata automaticamente al termine.
+:PT.:PK.*SAME:EPK.
+:PD.
+L'impostazione corrente dell'attributo di registrazione lavoro non
+viene modificata.
+:PT.:PK.*SYSVAL:EPK.
+:PD.
+Il valore viene determinato dal valore di sistema QLOGOUTPUT.
+:PT.:PK.*JOBLOGSVR:EPK.
+:PD.
+La registrazione lavoro viene scritta su file di spool da un server
+di registrazione lavori.
+:PT.:PK.*JOBEND:EPK.
+:PD.
+La registrazione lavoro viene scritta su file di spool dal lavoro
+stesso al momento della chiusura.
+:EPARML.
+:EHELP.
+
+.***********************************************************************
+.* Parametro: VERBOSE
+.***********************************************************************
+:HELP NAME='INSTALLOC/VERBOSE'.
+Verbose (VERBOSE) - Guida
+:P.
+Specifica se generare un output diagnostico dettagliato durante il
+processo di installazione.
+:P.
+:PARML.
+:PT.:PK DEF.N:EPK.
+:PD.
+Disattiva l'output diagnostico dettagliato.
+:PT.:PK.L:EPK.
+:PD.
+Registra su QPRINT i dettagli dell'analisi di GUIDANCE.TXT, i dati
+dell'ambiente, la diagnostica del cambio profilo utente e conserva la
+registrazione lavoro del processo secondario.
+:EPARML.
+:EHELP.
+
+:EPNLGRP.

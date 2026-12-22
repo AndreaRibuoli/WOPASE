@@ -7,4 +7,8 @@ QCLSRC    INSTALL_S CLLE      Program INSTALL_S
 QCLSRC    INSTALL   CLLE      Program INSTALL
 QCMDSRC   INSTALL   CMD       Command INSTALL    
 QPNLGRP   INSTALL   PNLGRP    Help panel group for command INSTALL
+QCLSRC    INSTALL_L CLLE      Program INSTALL_L
+QCLSRC    INSTALLOC CLLE      Program INSTALLOC
+QCMDSRC   INSTALLOC CMD       Command INSTALLOC    
+QPNLGRP   INSTALLOC PNLGRP    Help panel group for command INSTALLOC
 QDDSPF    GUIDE00F  PF        Template     
